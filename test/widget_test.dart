@@ -1,30 +1,23 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:weyno_passager/models/bus.dart';
+import 'package:weyno_passager/models/voyage.dart';
 
-import 'package:weyno_passager/main.dart';
-
+/// Tests unitaires simples des modèles (pas besoin de Firebase)
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('Bus hérite de Vehicule', () {
+    final bus = Bus(1, '123 TU 4567', 80, 'Mercedes', 'EN_SERVICE');
+    expect(bus.type(), 'Bus');
+    expect(bus.description(), 'Bus 123 TU 4567 (80 places)');
+    expect(bus.estDisponible(), true);
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('Voyage lit le JSON du backend', () {
+    final v = Voyage.fromJson({
+      'id': 1, 'busId': 2, 'ligneId': 1, 'heureDepart': '2026-12-28 08:00',
+      'etat': 'RETARD', 'minutesRetard': 10,
+    });
+    expect(v.estEnRetard(), true);
+    expect(v.heureFormatee(), '08:00');
+    expect(v.libelleEtat(), 'Retard 10 min');
   });
 }
