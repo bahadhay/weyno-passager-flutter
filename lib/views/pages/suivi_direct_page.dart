@@ -254,7 +254,9 @@ class _CartePainter extends CustomPainter {
         ),
         textDirection: TextDirection.ltr,
       )..layout();
-      texte.paint(canvas, points[i] + const Offset(12, -8));
+      // si le nom dépasse à droite de l'écran, on l'écrit à gauche du point
+      final aDroite = points[i].dx + 12 + texte.width < size.width;
+      texte.paint(canvas, points[i] + Offset(aDroite ? 12 : -12 - texte.width, -8));
     }
 
     // Position du bus entre deux stations
