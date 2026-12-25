@@ -33,11 +33,14 @@ class CarteAffichable extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: fond,
         borderRadius: BorderRadius.circular(KValue.rayonCarte),
         boxShadow: kOmbreCarte,
       ),
-      child: InkWell(
+      // Material : fond de la carte + effet d'encre de l'InkWell au toucher
+      child: Material(
+        color: fond,
+        borderRadius: BorderRadius.circular(KValue.rayonCarte),
+        child: InkWell(
         borderRadius: BorderRadius.circular(KValue.rayonCarte),
         onTap: onTap,
         child: Padding(
@@ -75,6 +78,7 @@ class CarteAffichable extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

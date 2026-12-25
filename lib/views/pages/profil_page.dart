@@ -167,15 +167,19 @@ class _Carte extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // L'ombre est dessinée par le Container, le fond blanc par un Material :
+    // les ListTile ont besoin d'un Material juste au-dessus d'eux pour leur effet au toucher.
     return Container(
-      padding: padding,
       decoration: BoxDecoration(
-        color: Colors.white,
         borderRadius: BorderRadius.circular(KValue.rayonCarte),
         boxShadow: kOmbreCarte,
       ),
-      clipBehavior: Clip.antiAlias,
-      child: child,
+      child: Material(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(KValue.rayonCarte),
+        clipBehavior: Clip.antiAlias,
+        child: Padding(padding: padding, child: child),
+      ),
     );
   }
 }

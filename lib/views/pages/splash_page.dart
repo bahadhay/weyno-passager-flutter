@@ -40,7 +40,9 @@ class _SplashPageState extends State<SplashPage> {
     return Scaffold(
       backgroundColor: KColors.primary,
       body: SafeArea(
-        child: Column(
+        child: SizedBox(
+          width: double.infinity, // la colonne prend toute la largeur : tout est centré
+          child: Column(
           children: [
             const Spacer(),
             // Logo : carré blanc arrondi avec un bus
@@ -66,6 +68,7 @@ class _SplashPageState extends State<SplashPage> {
                 style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600)),
             const SizedBox(height: 32),
           ],
+        ),
         ),
       ),
     );
