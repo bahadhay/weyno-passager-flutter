@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "260146166617",
+    "project_id": "weyno-passager",
+    "storage_bucket": "weyno-passager.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:260146166617:android:5fdf7fb2f1b2533c6c6a48",
+        "android_client_info": {
+          "package_name": "tn.weyno.weyno_passager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBflk3XDThUF54pCNv5Qbj_zR2ZTcI9Q-E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

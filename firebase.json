@@ -1,0 +1,1 @@
+{"flutter":{"platforms":{"android":{"default":{"projectId":"weyno-passager","appId":"1:260146166617:android:5fdf7fb2f1b2533c6c6a48","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"weyno-passager","configurations":{"android":"1:260146166617:android:5fdf7fb2f1b2533c6c6a48","web":"1:260146166617:web:dec6ac569fe4380e6c6a48"}}}}}}
